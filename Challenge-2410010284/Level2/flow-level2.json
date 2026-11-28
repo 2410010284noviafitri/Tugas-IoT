@@ -1,0 +1,307 @@
+[
+    {
+        "id": "bccb00148144d14d",
+        "type": "tab",
+        "label": "Challenge IoT",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "f0242f98d562e387",
+        "type": "mqtt in",
+        "z": "bccb00148144d14d",
+        "name": "Suhu dari ESP32",
+        "topic": "iot/2410010284/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "4b0b92635db35e22",
+        "inputs": 0,
+        "x": 170,
+        "y": 80,
+        "wires": [
+            [
+                "88e6d38a561d4e1c",
+                "afb36f2623e63e79"
+            ]
+        ]
+    },
+    {
+        "id": "88e6d38a561d4e1c",
+        "type": "ui_gauge",
+        "z": "bccb00148144d14d",
+        "name": "Suhu",
+        "group": "520f0e2c0cc27f1f",
+        "order": 1,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Suhu",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "x": 400,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "958cba38abf65982",
+        "type": "ui_switch",
+        "z": "bccb00148144d14d",
+        "name": "Kontrol LED",
+        "label": "LED",
+        "tooltip": "",
+        "group": "ef2df2cf756667d0",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "decouple": "false",
+        "topic": "",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "x": 170,
+        "y": 160,
+        "wires": [
+            [
+                "5ce68bb10205881f"
+            ]
+        ]
+    },
+    {
+        "id": "5ce68bb10205881f",
+        "type": "mqtt out",
+        "z": "bccb00148144d14d",
+        "name": "Perintah LED",
+        "topic": "iot/2410010284/aktuator/led",
+        "qos": "0",
+        "retain": "false",
+        "broker": "4b0b92635db35e22",
+        "x": 400,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "662922581dfcd3cb",
+        "type": "mqtt in",
+        "z": "bccb00148144d14d",
+        "name": "Status LED",
+        "topic": "iot/2410010284/status/led",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "4b0b92635db35e22",
+        "inputs": 0,
+        "x": 170,
+        "y": 240,
+        "wires": [
+            [
+                "1f7a753fe985e518"
+            ]
+        ]
+    },
+    {
+        "id": "1f7a753fe985e518",
+        "type": "ui_text",
+        "z": "bccb00148144d14d",
+        "group": "ef2df2cf756667d0",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "name": "Status LED",
+        "label": "Status LED",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 400,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "cd2137bc3559ac9f",
+        "type": "ui_slider",
+        "z": "bccb00148144d14d",
+        "name": "",
+        "label": "Kecerahan LED",
+        "tooltip": "",
+        "group": "ef2df2cf756667d0",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "all",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "255",
+        "step": 1,
+        "className": "",
+        "x": 200,
+        "y": 320,
+        "wires": [
+            [
+                "10319290cd07df35"
+            ]
+        ]
+    },
+    {
+        "id": "10319290cd07df35",
+        "type": "mqtt out",
+        "z": "bccb00148144d14d",
+        "name": "",
+        "topic": "iot/2410010284/aktuator/pwm",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "4b0b92635db35e22",
+        "x": 470,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "afb36f2623e63e79",
+        "type": "function",
+        "z": "bccb00148144d14d",
+        "name": "Cek Suhu > 35",
+        "func": "var suhu = Number(msg.payload);\nif (suhu > 35) {\n    msg.payload = \"⚠️ PERINGATAN! Suhu terlalu tinggi: \" + suhu + \" °C\";\n    msg.topic = \"ALARM SUHU\";\n    return msg;\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 20,
+        "wires": [
+            [
+                "038e88743bab78ec"
+            ]
+        ]
+    },
+    {
+        "id": "038e88743bab78ec",
+        "type": "ui_toast",
+        "z": "bccb00148144d14d",
+        "position": "top right",
+        "displayTime": "5",
+        "highlight": "red",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "",
+        "x": 590,
+        "y": 20,
+        "wires": []
+    },
+    {
+        "id": "919337d24378ff12",
+        "type": "mqtt in",
+        "z": "bccb00148144d14d",
+        "name": "",
+        "topic": "iot/2410010284/alarm/suhu",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "4b0b92635db35e22",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 610,
+        "y": 120,
+        "wires": [
+            [
+                "f8685c0199beeb9f"
+            ]
+        ]
+    },
+    {
+        "id": "f8685c0199beeb9f",
+        "type": "ui_text",
+        "z": "bccb00148144d14d",
+        "group": "520f0e2c0cc27f1f",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Alarm",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 830,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "4b0b92635db35e22",
+        "type": "mqtt-broker",
+        "name": "EMQX",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "NodeRED-2410010284",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "520f0e2c0cc27f1f",
+        "type": "ui_group",
+        "name": "Monitoring",
+        "tab": "b9b0047acf4d001b",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "ef2df2cf756667d0",
+        "type": "ui_group",
+        "name": "Kontrol",
+        "tab": "b9b0047acf4d001b",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "b9b0047acf4d001b",
+        "type": "ui_tab",
+        "name": "Challenge",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "4f956b0fe6436a40",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
